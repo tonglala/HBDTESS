@@ -1,0 +1,196 @@
+:root {
+    --zenitsu-yellow: #FFD700;
+    --zenitsu-orange: #FF8C00;
+    --bg-color: #FFF9E6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    overflow: hidden;
+    background-image: radial-gradient(#ffeaa7 10%, transparent 10%),
+        radial-gradient(#ffeaa7 10%, transparent 10%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+}
+
+.container {
+    perspective: 1000px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 350px;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    border: 5px solid var(--zenitsu-yellow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+#bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-box {
+    padding: 20px;
+    background: linear-gradient(135deg, #fff 0%, #fffbe6 100%);
+}
+
+.title {
+    color: var(--zenitsu-orange);
+    font-family: 'Mochiy Pop One', sans-serif;
+    margin: 0;
+    font-size: 2em;
+    text-shadow: 2px 2px 0px var(--zenitsu-yellow);
+    animation: bounce 2s infinite;
+}
+
+.subtitle {
+    color: #666;
+    margin: 5px 0 15px;
+}
+
+.wish {
+    color: #444;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+button {
+    background: var(--zenitsu-orange);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #cc7000;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #cc7000;
+}
+
+button:hover {
+    background: #ff9d2e;
+}
+
+/* Animations */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.lightning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: rgba(255, 255, 0, 0);
+    z-index: 10;
+}
+
+.lightning.flash {
+    animation: flash 0.2s ease-out;
+}
+
+@keyframes flash {
+    0% {
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    100% {
+        background: rgba(255, 255, 255, 0);
+    }
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid var(--zenitsu-yellow);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    transform: scale(0.5) rotate(-10deg);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 80%;
+}
+
+.modal.show .modal-content {
+    transform: scale(1) rotate(0deg);
+}
+
+.modal-content h1 {
+    color: var(--zenitsu-orange);
+    font-family: 'Mochiy Pop One', sans-serif;
+    font-size: 2em;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 0px var(--zenitsu-yellow);
+}
+
+.modal-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #444;
+}
