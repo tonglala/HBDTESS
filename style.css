@@ -11,6 +11,8 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
+    /* For mobile browsers */
     background-color: var(--bg-color);
     font-family: 'Zen Maru Gothic', sans-serif;
     overflow: hidden;
@@ -18,11 +20,17 @@ body {
         radial-gradient(#ffeaa7 10%, transparent 10%);
     background-size: 30px 30px;
     background-position: 0 0, 15px 15px;
+    width: 100%;
 }
 
 .container {
     perspective: 1000px;
     padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }
 
 .card {

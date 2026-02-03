@@ -9,6 +9,25 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => fireConfetti(), 1500);
 
     btn.addEventListener('click', () => {
+        // Play Music (Playlist Logic)
+        const audio = document.getElementById('birthday-audio');
+        const playlist = ['music.mp3', 'music2.mp3'];
+        let currentTrack = 0;
+
+        if (audio && audio.paused) {
+            audio.volume = 0.5;
+            audio.loop = false; // Disable loop to handle playlist manually
+            audio.src = playlist[0];
+            audio.play().catch(e => console.log("Audio play failed:", e));
+
+            // When one song ends, play the next
+            audio.onended = () => {
+                currentTrack = (currentTrack + 1) % playlist.length;
+                audio.src = playlist[currentTrack];
+                audio.play();
+            };
+        }
+
         // Lightning Effect
         lightningDivs.forEach(div => {
             div.classList.remove('flash');
